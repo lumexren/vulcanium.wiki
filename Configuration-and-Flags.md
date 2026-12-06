@@ -16,17 +16,15 @@ VaapiVideoDecoder,VaapiVideoEncoder,VaapiVideoDecodeLinuxGL,VaapiOnNvidiaGPUs,Ac
 
 ## Default flags
 
-| Flag | Purpose |
-| :--- | :--- |
-| `--ozone-platform-hint=auto` | Uses Wayland when `WAYLAND_DISPLAY` is set, otherwise X11. |
-| `--use-gl=angle` | Routes GL/WebGL through ANGLE. |
-| `--use-angle=vulkan` | Selects ANGLE's Vulkan backend. |
-| `--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE,VulkanVideoDecode,VulkanVideoEncode` | Enables Vulkan compositing, shared ANGLE Vulkan instance, and Vulkan Video decode/encode. |
-| `--ignore-gpu-blocklist` | Keeps Vulkan enabled on Linux drivers that Chromium's blocklist would otherwise disable. |
-| `--enable-gpu-rasterization` | Enables GPU rasterization. |
-| `--enable-zero-copy` | Enables zero-copy buffer uploads. |
-| `--enable-gpu-memory-buffer-video-frames` | Keeps decoded video frames in GPU memory buffers / DMA-BUFs. |
-| `--enable-native-gpu-memory-buffers` | Enables native Linux DRM/GBM GPU memory buffers. |
+- `--ozone-platform-hint=auto` — Uses Wayland when `WAYLAND_DISPLAY` is set, otherwise X11.
+- `--use-gl=angle` — Routes GL/WebGL through ANGLE.
+- `--use-angle=vulkan` — Selects ANGLE's Vulkan backend.
+- `--enable-features=Vulkan,DefaultANGLEVulkan,VulkanFromANGLE,VulkanVideoDecode,VulkanVideoEncode` — Enables Vulkan compositing, shared ANGLE Vulkan instance, and Vulkan Video decode/encode.
+- `--ignore-gpu-blocklist` — Keeps Vulkan enabled on Linux drivers that Chromium's blocklist would otherwise disable.
+- `--enable-gpu-rasterization` — Enables GPU rasterization.
+- `--enable-zero-copy` — Enables zero-copy buffer uploads.
+- `--enable-gpu-memory-buffer-video-frames` — Keeps decoded video frames in GPU memory buffers / DMA-BUFs.
+- `--enable-native-gpu-memory-buffers` — Enables native Linux DRM/GBM GPU memory buffers.
 
 ## Optional overrides
 
