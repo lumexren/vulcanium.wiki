@@ -21,7 +21,7 @@ Output slots and `VkDeviceMemory` allocations are recycled strictly on GPU fence
 
 ## Patch directories
 
-- **`branding/`**: Vulcanium product strings (`0001`), hiding the `--enable-unsafe-webgpu` startup banner (`0002`), and Helcanium branding (`0003`, applied in place of `0001` for `helcanium` builds).
+- **`branding/`**: Hides the `--enable-unsafe-webgpu` startup banner (`0002`). Internal browser strings, profile paths, and PWA IDs stay stock Chromium/Helium; packaging identity uses `.desktop` files, `CHROME_DESKTOP`, and `CHROME_VERSION_EXTRA`.
 - **`vulkan/`**: ANGLE DMA-BUF modifier fallback, narrowed `VK_IMAGE_LAYOUT_GENERAL` transitions, dropping `VkExportMemoryAllocateInfo` on DMA-BUF import, multi-planar YCbCr DMA-BUF import, NVIDIA `disable_rgb_to_yuv_conversion` PCI ID match, experimental Linux Wayland Skia Graphite + Dawn Vulkan (`P010` included), WebGL multi-planar DMA-BUF fix, default Linux WebGPU enablement, and the `chrome://gpu` Vulkan Video status panel.
 - **`wayland/`**: Enabling Vulkan on Wayland, tiled-first GBM and Vulkan DMA-BUF pixmap allocation, CSD window alpha preservation, and conditional `wp_linux_drm_syncobj_manager_v1` handling.
 - **`video-decode/`**: `VulkanVideoDevice`, FFmpeg Vulkan decoder enablement, and `VulkanVideoDecoder`.
