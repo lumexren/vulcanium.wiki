@@ -10,11 +10,9 @@ Vulcanium is a Linux Chromium build with native Wayland Vulkan rendering, native
 
 ## Variants (Arch Linux / AUR)
 
-| Variant | Base | AUR | Profile | Flags File |
-| :--- | :--- | :--- | :--- | :--- |
-| Vulcanium | Chromium | [`vulcanium`](https://aur.archlinux.org/packages/vulcanium) / [`vulcanium-bin`](https://aur.archlinux.org/packages/vulcanium-bin) | `~/.config/chromium` | `~/.config/vulcanium-flags.conf` |
-| Ungoogled Vulcanium | ungoogled-chromium | [`ungoogled-vulcanium`](https://aur.archlinux.org/packages/ungoogled-vulcanium) / [`ungoogled-vulcanium-bin`](https://aur.archlinux.org/packages/ungoogled-vulcanium-bin) | `~/.config/chromium` | `~/.config/vulcanium-flags.conf` |
-| Helcanium | Helium | [`helcanium`](https://aur.archlinux.org/packages/helcanium) / [`helcanium-bin`](https://aur.archlinux.org/packages/helcanium-bin) | `~/.config/net.imput.helium` | `~/.config/helcanium-flags.conf` |
+- **Vulcanium** *(Chromium)* — [`vulcanium`](https://aur.archlinux.org/packages/vulcanium) / [`vulcanium-bin`](https://aur.archlinux.org/packages/vulcanium-bin) · profile `~/.config/chromium` · flags `~/.config/vulcanium-flags.conf`
+- **Ungoogled Vulcanium** *(ungoogled-chromium)* — [`ungoogled-vulcanium`](https://aur.archlinux.org/packages/ungoogled-vulcanium) / [`ungoogled-vulcanium-bin`](https://aur.archlinux.org/packages/ungoogled-vulcanium-bin) · profile `~/.config/chromium` · flags `~/.config/vulcanium-flags.conf`
+- **Helcanium** *(Helium)* — [`helcanium`](https://aur.archlinux.org/packages/helcanium) / [`helcanium-bin`](https://aur.archlinux.org/packages/helcanium-bin) · profile `~/.config/net.imput.helium` · flags `~/.config/helcanium-flags.conf`
 
 `vulcanium` and `ungoogled-vulcanium` share `~/.config/chromium` and conflict with `chromium`, `ungoogled-chromium`, and each other. `helcanium` uses `~/.config/net.imput.helium`, conflicts with `helium-browser`, and can be installed alongside `vulcanium` or `ungoogled-vulcanium`.
 

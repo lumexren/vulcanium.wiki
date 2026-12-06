@@ -21,19 +21,19 @@ Full per-profile minimum/maximum resolutions and frame-rate limits are listed fu
 
 ## Queues & Zero-Copy
 
-| Entry | Sublabel | Values | Backed By |
-| :--- | :--- | :--- | :--- |
-| **Video Decode Queue** | `QF <idx> · <N> queue(s)` | `Available`, `Unavailable` | `VK_QUEUE_VIDEO_DECODE_BIT_KHR` |
-| **Video Encode Queue** | `QF <idx> · <N> queue(s)` | `Available`, `Unavailable` | `VK_QUEUE_VIDEO_ENCODE_BIT_KHR` |
-| **Transfer Queue** | `QF <idx> · <N> queue(s)` | `Dedicated`, `Shared`, `Unavailable` | `VK_QUEUE_TRANSFER_BIT` |
-| **Compute Queue** | `QF <idx> · <N> queue(s)` | `Dedicated`, `Shared`, `Unavailable` | `VK_QUEUE_COMPUTE_BIT` |
-| **DMA-BUF Modifiers** | — | `Supported`, `Unavailable` | `VK_EXT_image_drm_format_modifier` |
-| **NV12 Modifiers** | `<N> modifier(s)` | `Tiled`, `Linear`, `None` | Exportable 8-bit NV12 modifiers |
-| **P010 Modifiers** | `<N> modifier(s)` | `Tiled`, `Linear`, `None` | Exportable 10-bit P010 modifiers |
-| **External Sync FD** | — | `Supported`, `Unavailable` | `VK_KHR_external_fence_fd` |
-| **YCbCr Sampler** | — | `Supported`, `Unavailable` | `featureSamplerYcbcrConversion` |
-| **RGB->NV12 Shader** | — | `Ready`, `Available`, `CPU fallback` | Compute shader on encode path |
-| **VRAM Memory Budget** | `<N> MiB` | `Available`, `Unavailable` | `VK_EXT_memory_budget` |
+| Entry | Values | Source |
+| :--- | :--- | :--- |
+| **Video Decode Queue** (`QF <idx> · <N> queue(s)`) | `Available`, `Unavailable` | `VK_QUEUE_VIDEO_DECODE_BIT_KHR` |
+| **Video Encode Queue** (`QF <idx> · <N> queue(s)`) | `Available`, `Unavailable` | `VK_QUEUE_VIDEO_ENCODE_BIT_KHR` |
+| **Transfer Queue** (`QF <idx> · <N> queue(s)`) | `Dedicated`, `Shared`, `Unavailable` | `VK_QUEUE_TRANSFER_BIT` |
+| **Compute Queue** (`QF <idx> · <N> queue(s)`) | `Dedicated`, `Shared`, `Unavailable` | `VK_QUEUE_COMPUTE_BIT` |
+| **DMA-BUF Modifiers** | `Supported`, `Unavailable` | `VK_EXT_image_drm_format_modifier` |
+| **NV12 Modifiers** (`<N> modifier(s)`) | `Tiled`, `Linear`, `None` | Exportable 8-bit NV12 modifiers |
+| **P010 Modifiers** (`<N> modifier(s)`) | `Tiled`, `Linear`, `None` | Exportable 10-bit P010 modifiers |
+| **External Sync FD** | `Supported`, `Unavailable` | `VK_KHR_external_fence_fd` |
+| **YCbCr Sampler** | `Supported`, `Unavailable` | `featureSamplerYcbcrConversion` |
+| **RGB->NV12 Shader** | `Ready`, `Available`, `CPU fallback` | Compute shader on encode path |
+| **VRAM Memory Budget** (`<N> MiB`) | `Available`, `Unavailable` | `VK_EXT_memory_budget` |
 
 ### Hardware queues
 
