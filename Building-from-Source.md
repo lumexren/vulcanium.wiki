@@ -1,5 +1,3 @@
-# Building from Source
-
 ## Arch Linux (`makepkg`)
 
 ```bash

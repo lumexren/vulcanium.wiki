@@ -1,5 +1,3 @@
-# Architecture & Patches
-
 Vulcanium is maintained as an ordered patch queue (`patches/series`) applied on top of Chromium under [`patches/`](https://github.com/lumexren/vulcanium/tree/master/patches).
 
 ## Video decode path

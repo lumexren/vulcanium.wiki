@@ -1,5 +1,3 @@
-# Configuration & Flags
-
 ## Flag loading order
 
 The launcher wrapper reads flags in this order:

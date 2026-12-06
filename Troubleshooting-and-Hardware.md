@@ -1,5 +1,3 @@
-# Troubleshooting & Hardware
-
 ## Verifying hardware decode
 
 1. Open `chrome://gpu` and check that `Vulkan` is `Enabled`, `Video Decode` / `Video Encode` show `Hardware accelerated`, and the codecs you need are `Available` under **Vulkan Video Codecs**.

@@ -1,5 +1,3 @@
-# `chrome://gpu` Guide
-
 Vulcanium replaces Chromium's single-column **Graphics Feature Status** section on `chrome://gpu` with a two-column view. The left column shows Chromium's standard feature status (with the physical device's Vulkan API version next to `Vulkan`), and the right column summarizes live Vulkan Video codecs, hardware queues, and zero-copy capabilities probed in the GPU process.
 
 ## Graphics Features

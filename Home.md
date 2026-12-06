@@ -1,5 +1,3 @@
-# Vulcanium Wiki
-
 Vulcanium is a Linux Chromium build with native Wayland Vulkan rendering, native WebGPU, and hardware-accelerated Vulkan Video decoding and encoding over DMA-BUF.
 
 ## Pages
