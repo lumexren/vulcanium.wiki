@@ -1,101 +1,64 @@
 # `chrome://gpu` Guide
 
-Vulcanium replaces the default single-column **Graphics Feature Status** list on `chrome://gpu` with a unified two-column dashboard:
+Vulcanium replaces Chromium's single-column **Graphics Feature Status** section on `chrome://gpu` with a two-column view. The left column shows Chromium's standard feature status (with the physical device's Vulkan API version next to `Vulkan`), and the right column summarizes live Vulkan Video codecs, hardware queues, and zero-copy capabilities probed in the GPU process.
 
-- **Left column (`GRAPHICS FEATURES`):** Chromium's standard graphics feature status entries, with the active **Vulkan API version** (for example `1.4.357`) shown inline beside `Vulkan`.
-- **Right column (`VULKAN VIDEO CODECS` & `QUEUES & ZERO-COPY`):** Live hardware capabilities probed from `VulkanVideoDevice`, `VkPhysicalDevice`, and `VideoAccelerationInformation`.
+## Graphics Features
 
----
+In a standard Wayland + Vulkan session, expect:
 
-## 1. Graphics Features (Left Column)
+- **Vulkan** (`1.x.y`): `Enabled` — GaneshVulkan is active; the muted label shows the Vulkan API version reported by the driver.
+- **Video Decode** / **Video Encode**: `Hardware accelerated` — `VulkanVideoDecoder` and `VulkanVideoEncodeAccelerator` are enabled.
+- **WebGPU**: `Hardware accelerated` — Native Linux WebGPU over Dawn Vulkan is enabled.
+- **Skia Graphite**: `Disabled` by default (GaneshVulkan is used). Shows `Enabled` if you opt into `SkiaGraphite`.
+- **Canvas**, **Compositing**, **Rasterization**: `Hardware accelerated`.
 
-Key entries to check for a healthy Vulcanium session:
+## Vulkan Video Codecs
 
-| Feature | Expected Value | What It Means |
-| :--- | :--- | :--- |
-| **Vulkan** (`1.x.y`) | `Enabled` | Vulkan compositor/rasterization backend is active. The muted label shows the physical device's Vulkan API version. |
-| **Video Decode** | `Hardware accelerated` | `VulkanVideoDecoder` (or GPU video decode) is enabled for media playback. |
-| **Video Encode** | `Hardware accelerated` | `VulkanVideoEncodeAccelerator` is enabled for WebRTC / MediaRecorder / WebCodecs encoding. |
-| **WebGPU** | `Hardware accelerated` | Native Linux WebGPU over Dawn Vulkan is active. |
-| **Skia Graphite** | `Disabled` (default) or `Enabled` | Defaults to `Disabled` (GaneshVulkan is used). Shows `Enabled` if you opt into `SkiaGraphite` via flags. |
-| **Canvas / Compositing / Rasterization** | `Hardware accelerated` | GPU-accelerated 2D canvas, page compositing, and out-of-process rasterization are active. |
+The top-right table shows hardware decode and encode availability for **H.264**, **HEVC**, **VP9**, and **AV1**.
 
----
+- **Available**: The driver exposes `VK_KHR_video_decode_queue` / `VK_KHR_video_encode_queue` along with the codec extension, and capability probing succeeded. Hover over the badge to see the probed maximum resolution and bit depth (for example `8192 x 8192 · 10-bit`).
+- **Unavailable**: Either the GPU lacks a fixed-function block for that direction (for example, NVIDIA RTX 30 series supports AV1 decode only, while RTX 40 series supports both decode and encode), or the Vulkan driver does not expose it yet.
 
-## 2. Vulkan Video Codecs (Right Column, Top)
+Full per-profile minimum/maximum resolutions and frame-rate limits are listed further down `chrome://gpu` under **Video Acceleration Information**.
 
-Displays hardware decode and encode support across the four major codecs using compact status badges:
+## Queues & Zero-Copy
 
-- **`Available` (green):** The GPU exposes the required Vulkan Video queue (`VK_KHR_video_decode_queue` or `VK_KHR_video_encode_queue`) and codec extension, and runtime capability probing succeeded.
-  - **Hover tooltip:** Hovering over any `Available` badge displays the maximum probed resolution and bit depth (for example `4096 x 4096 · 8-bit` or `8192 x 8192 · 10-bit`).
-- **`Unavailable` (muted gray):** Either the GPU hardware lacks a fixed-function block for that direction/codec (for example, NVIDIA RTX 30 series supports **AV1 Decode** but not **AV1 Encode**, whereas RTX 40 series supports both), or the Vulkan driver does not expose that extension yet.
+| Entry | Sublabel | Values | Backed By |
+| :--- | :--- | :--- | :--- |
+| **Video Decode Queue** | `QF <idx> · <N> queue(s)` | `Available`, `Unavailable` | `VK_QUEUE_VIDEO_DECODE_BIT_KHR` |
+| **Video Encode Queue** | `QF <idx> · <N> queue(s)` | `Available`, `Unavailable` | `VK_QUEUE_VIDEO_ENCODE_BIT_KHR` |
+| **Transfer Queue** | `QF <idx> · <N> queue(s)` | `Dedicated`, `Shared`, `Unavailable` | `VK_QUEUE_TRANSFER_BIT` |
+| **Compute Queue** | `QF <idx> · <N> queue(s)` | `Dedicated`, `Shared`, `Unavailable` | `VK_QUEUE_COMPUTE_BIT` |
+| **DMA-BUF Modifiers** | — | `Supported`, `Unavailable` | `VK_EXT_image_drm_format_modifier` |
+| **NV12 Modifiers** | `<N> modifier(s)` | `Tiled`, `Linear`, `None` | Exportable 8-bit NV12 modifiers |
+| **P010 Modifiers** | `<N> modifier(s)` | `Tiled`, `Linear`, `None` | Exportable 10-bit P010 modifiers |
+| **External Sync FD** | — | `Supported`, `Unavailable` | `VK_KHR_external_fence_fd` |
+| **YCbCr Sampler** | — | `Supported`, `Unavailable` | `featureSamplerYcbcrConversion` |
+| **RGB->NV12 Shader** | — | `Ready`, `Available`, `CPU fallback` | Compute shader on encode path |
+| **VRAM Memory Budget** | `<N> MiB` | `Available`, `Unavailable` | `VK_EXT_memory_budget` |
 
-Full per-profile minimum/maximum resolutions and frame-rate limits remain available further down the page under **Video Acceleration Information**.
+### Hardware queues
 
----
+`Video Decode Queue` and `Video Encode Queue` show the Vulkan queue family (`QF`) index and queue count used by FFmpeg Vulkan hwaccel.
 
-## 3. Queues & Zero-Copy (Right Column, Bottom)
+For copies and color conversion, `Transfer Queue` and `Compute Queue` distinguish between `Dedicated` (a queue family without graphics flags) and `Shared` (shared with graphics). A `Dedicated` transfer queue lets `VulkanVideoDecoder` copy decoded frames into exportable DMA-BUF images asynchronously without contending with graphics submissions.
 
-Every row in this section reflects a specific hardware capability or zero-copy transport path inside the GPU process.
+### DMA-BUF and format modifiers
 
-### `Video Decode Queue`
-- **Sublabel:** `QF <index> · <N> queue(s)` — the Vulkan Queue Family index and hardware queue count supporting `VK_QUEUE_VIDEO_DECODE_BIT_KHR` (`0x20`).
-- **Status:** `Available` (green) or `Unavailable` (red).
-- **Why it matters:** Without a Vulkan video decode queue, playback falls back to software decoding on the CPU.
+`DMA-BUF Modifiers` checks whether the driver supports `VK_EXT_image_drm_format_modifier`, which lets the video decoder, ANGLE/Skia/Dawn, and the Wayland compositor agree on GPU memory layouts without CPU copies.
 
-### `Video Encode Queue`
-- **Sublabel:** `QF <index> · <N> queue(s)` — the Vulkan Queue Family index supporting `VK_QUEUE_VIDEO_ENCODE_BIT_KHR` (`0x40`).
-- **Status:** `Available` (green) or `Unavailable` (gray).
-- **Why it matters:** Required for hardware-accelerated video encoding (WebRTC screen share/camera, MediaRecorder, WebCodecs) via `VulkanVideoEncodeAccelerator`.
+`NV12 Modifiers` (8-bit SDR) and `P010 Modifiers` (10-bit HDR) show how many exportable DRM modifiers the driver reports for each format:
 
-### `Transfer Queue`
-- **Sublabel:** `QF <index> · <N> queue(s)` — the queue family used for DMA/copy operations (`VK_QUEUE_TRANSFER_BIT`, `0x4`).
-- **Status:**
-  - `Dedicated` (green): A transfer-only queue family (no graphics or compute flags) is available. Vulcanium prefers this for copying decoded Vulkan Video frames into exportable DMA-BUF images without blocking the main graphics/compute queues.
-  - `Shared` (yellow): No transfer-only family exists; transfers share a graphics/compute queue family.
-  - `Unavailable` (red): No transfer-capable queue was found.
+- **Tiled**: At least one non-linear GPU-tiled modifier is exportable. Vulcanium prefers tiled output for better memory bandwidth and texture cache locality.
+- **Linear**: Only `DRM_FORMAT_MOD_LINEAR` (`0x0`) is exportable. Zero-copy still works, but buffers use a linear layout.
+- **None**: No exportable modifiers were found for that format.
 
-### `Compute Queue`
-- **Sublabel:** `QF <index> · <N> queue(s)` — the queue family supporting `VK_QUEUE_COMPUTE_BIT` (`0x2`).
-- **Status:**
-  - `Dedicated` (green): A compute-only queue family (without graphics bit) is available.
-  - `Shared` (yellow): Compute shares a queue family with graphics.
-  - `Unavailable` (gray): No compute queue found.
-- **Why it matters:** Used by GPU compute shaders such as `RGB->NV12 Shader` on the encode path.
+### Synchronization, sampling, and shaders
 
-### `DMA-BUF Modifiers`
-- **Status:** `Supported` (green) or `Unavailable` (red).
-- **What it checks:** Presence of `VK_EXT_image_drm_format_modifier`.
-- **Why it matters:** DRM format modifiers let the video decoder, ANGLE/Skia/Dawn, and the Wayland compositor negotiate exact memory tiling layouts without CPU copies.
+- **External Sync FD** (`VK_KHR_external_fence_fd`): Allows Vulkan fences to be exported as OS file descriptors and passed between FFmpeg Vulkan, ANGLE, and Skia/Dawn so buffer recycling is event-driven with no CPU polling stalls.
+- **YCbCr Sampler** (`featureSamplerYcbcrConversion`): Lets Vulkan sample multi-planar `NV12` / `P010` DMA-BUF images directly in hardware without an extra RGB conversion pass.
+- **RGB->NV12 Shader**: Compute shader used on the encode path to convert RGB frames to NV12 inside Vulkan. `Ready` means the shader is already compiled and initialized; `Available` means a compute queue is present and the shader will initialize on demand; `CPU fallback` means no compute queue was found and encoding falls back to CPU mapping.
 
-### `NV12 Modifiers` & `P010 Modifiers`
-- **Formats:**
-  - **NV12:** 8-bit 4:2:0 semi-planar YUV (standard SDR video).
-  - **P010:** 10-bit 4:2:0 semi-planar YUV (HDR / 10-bit HEVC, VP9 Profile 2, AV1 Main 10).
-- **Sublabel:** `<N> modifier(s)` — number of exportable DRM format modifiers reported by the driver for that format.
-- **Status:**
-  - `Tiled` (green): Non-linear GPU-tiled DRM modifiers are supported and preferred (`vkCmdCopyImage` outputs tiled DMA-BUFs directly, maximizing GPU texture cache locality and bandwidth efficiency).
-  - `Linear` (yellow): Only `DRM_FORMAT_MOD_LINEAR` (`0x0`) is exportable; zero-copy still works, but memory access is linear rather than GPU-tiled.
-  - `None` (red for NV12, yellow for P010): No exportable modifiers were found for that format.
+### VRAM memory budget
 
-### `External Sync FD`
-- **Status:** `Supported` (green) or `Unavailable` (yellow).
-- **What it checks:** Presence of `VK_KHR_external_fence_fd`.
-- **Why it matters:** Enables passing OS file descriptors for Vulkan fences across API boundaries (for example between FFmpeg Vulkan decode/encode, ANGLE, and Skia/Dawn) so GPU synchronization is completely event-driven without CPU stalls.
-
-### `YCbCr Sampler`
-- **Status:** `Supported` (green) or `Unavailable` (red).
-- **What it checks:** `featureSamplerYcbcrConversion` on the Vulkan physical device.
-- **Why it matters:** Allows Vulkan shaders to sample multi-planar YUV (`NV12` / `P010`) DMA-BUF images directly in hardware without extra intermediate color-conversion passes.
-
-### `RGB->NV12 Shader`
-- **Status:**
-  - `Ready` (green): The GPU compute shader for converting RGB/RGBA frames to NV12 inside Vulkan for hardware encoding has compiled and initialized successfully.
-  - `Available` (green): A compute queue is present and the shader can be initialized on demand when encoding starts.
-  - `CPU fallback` (yellow): No compute queue is available; RGB-to-NV12 conversion falls back to CPU memory mapping (`ConvertToMemoryMappedFrame`).
-
-### `VRAM Memory Budget`
-- **Sublabel:** `<N> MiB` — total device-local VRAM reported by `VulkanVideoDevice` (for example `12288 MiB` on an RTX 3060 12 GB).
-- **Status:** `Available` (green) or `Unavailable` (yellow).
-- **What it checks:** Presence of `VK_EXT_memory_budget` (`vkGetPhysicalDeviceMemoryProperties2`).
-- **Why it matters:** Vulcanium uses live VRAM budget queries to admit concurrent hardware decode sessions safely (estimating DPB + output pool VRAM per codec/resolution/bit depth) and fall back cleanly to software decoding before exhausting GPU memory.
+`VRAM Memory Budget` shows total device-local VRAM and whether `VK_EXT_memory_budget` (`vkGetPhysicalDeviceMemoryProperties2`) is supported. `VulkanVideoDevice` uses this extension to track live VRAM headroom and estimate DPB + output pool requirements per stream (by codec, resolution, and bit depth), falling back to software decoding before GPU memory runs out.

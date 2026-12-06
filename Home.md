@@ -1,36 +1,23 @@
 # Vulcanium Wiki
 
-**Vulcanium** is a Linux Chromium build focused on native **Wayland + Vulkan** rendering, **Skia Graphite**, native **WebGPU**, and hardware-accelerated **Vulkan Video** (`VK_KHR_video_decode_queue` / `VK_KHR_video_encode_queue`) with zero-copy DMA-BUF transport.
+Vulcanium is a Linux Chromium build with native Wayland Vulkan rendering, native WebGPU, and hardware-accelerated Vulkan Video decoding and encoding over DMA-BUF.
 
-> [!NOTE]
-> Maintenance & release cadence: all three browser variants are built locally on a single maintainer machine. Major Chromium version updates follow a monthly cadence and ship once matching **Ungoogled-Chromium** and **Helium** versions are available. Bug fixes are released on top of the current version as soon as they are resolved.
+## Pages
 
----
+- **[`chrome://gpu` Guide](Chrome-GPU-Guide)** — What each codec badge, Vulkan queue, and zero-copy row on `chrome://gpu` means.
+- **[Configuration & Flags](Configuration-and-Flags)** — Default flags, `~/.config/vulcanium-flags.conf`, VA-API stripping, Skia Graphite opt-in, and environment variables.
+- **[Architecture & Patches](Architecture-and-Patches)** — How the decode, encode, and Wayland DMA-BUF pipelines work and how the patch series is organized.
+- **[Troubleshooting & Hardware](Troubleshooting-and-Hardware)** — Verifying `VulkanVideoDecoder` in `chrome://media-internals`, driver notes (NVIDIA, RADV, ANV), and common issues.
+- **[Building from Source](Building-from-Source)** — Building with Arch `makepkg` or standalone `gn` + `ninja`.
 
-## Documentation Index
+## Variants (Arch Linux / AUR)
 
-| Page | Description |
-| :--- | :--- |
-| **[`chrome://gpu` Guide](Chrome-GPU-Guide)** | Detailed reference for every status row, codec badge, Vulkan queue, and zero-copy capability shown on `chrome://gpu`. |
-| **[Configuration & Flags](Configuration-and-Flags)** | Default runtime flags, user overrides (`vulcanium-flags.conf` / `helcanium-flags.conf`), Skia Graphite opt-in, VA-API neutralization, and environment variables. |
-| **[Architecture & Patches](Architecture-and-Patches)** | How the Wayland/Vulkan rendering, `VulkanVideoDecoder`, `VulkanVideoEncodeAccelerator`, and VRAM budget systems work under the hood. |
-| **[Troubleshooting & Hardware](Troubleshooting-and-Hardware)** | Verifying hardware acceleration (`chrome://media-internals`), vendor notes (NVIDIA, AMD `RADV`, Intel `ANV`), and common fixes. |
-| **[Building from Source](Building-from-Source)** | Building via Arch Linux `makepkg` (native or `VULCANIUM_PORTABLE=1`) and standalone `gn` + `ninja`. |
-
----
-
-## Browser Variants (Arch Linux / AUR)
-
-Prebuilt portable `x86_64` binaries (`-bin`) and source packages are published on the AUR:
-
-| Variant | Base | AUR Packages | Profile Directory | User Flags File |
+| Variant | Base | AUR | Profile | Flags File |
 | :--- | :--- | :--- | :--- | :--- |
-| **Vulcanium** | Chromium | [`vulcanium`](https://aur.archlinux.org/packages/vulcanium) / [`vulcanium-bin`](https://aur.archlinux.org/packages/vulcanium-bin) | `~/.config/chromium` | `~/.config/vulcanium-flags.conf` |
-| **Ungoogled Vulcanium** | ungoogled-chromium | [`ungoogled-vulcanium`](https://aur.archlinux.org/packages/ungoogled-vulcanium) / [`ungoogled-vulcanium-bin`](https://aur.archlinux.org/packages/ungoogled-vulcanium-bin) | `~/.config/chromium` | `~/.config/vulcanium-flags.conf` |
-| **Helcanium** | Helium | [`helcanium`](https://aur.archlinux.org/packages/helcanium) / [`helcanium-bin`](https://aur.archlinux.org/packages/helcanium-bin) | `~/.config/net.imput.helium` | `~/.config/helcanium-flags.conf` |
-
-```bash
-paru -S vulcanium-bin   # or ungoogled-vulcanium-bin / helcanium-bin
-```
+| Vulcanium | Chromium | [`vulcanium`](https://aur.archlinux.org/packages/vulcanium) / [`vulcanium-bin`](https://aur.archlinux.org/packages/vulcanium-bin) | `~/.config/chromium` | `~/.config/vulcanium-flags.conf` |
+| Ungoogled Vulcanium | ungoogled-chromium | [`ungoogled-vulcanium`](https://aur.archlinux.org/packages/ungoogled-vulcanium) / [`ungoogled-vulcanium-bin`](https://aur.archlinux.org/packages/ungoogled-vulcanium-bin) | `~/.config/chromium` | `~/.config/vulcanium-flags.conf` |
+| Helcanium | Helium | [`helcanium`](https://aur.archlinux.org/packages/helcanium) / [`helcanium-bin`](https://aur.archlinux.org/packages/helcanium-bin) | `~/.config/net.imput.helium` | `~/.config/helcanium-flags.conf` |
 
 `vulcanium` and `ungoogled-vulcanium` share `~/.config/chromium` and conflict with `chromium`, `ungoogled-chromium`, and each other. `helcanium` uses `~/.config/net.imput.helium`, conflicts with `helium-browser`, and can be installed alongside `vulcanium` or `ungoogled-vulcanium`.
+
+Major Chromium updates are released on a monthly cadence once matching Ungoogled-Chromium and Helium releases are available; bug fixes are shipped on top of the current version as soon as they are ready.
