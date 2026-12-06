@@ -47,6 +47,19 @@ Vulcanium disables `wp_linux_drm_syncobj_manager_v1` by default only on **NVIDIA
 - Force enable: `--enable-wayland-drm-syncobj`
 - Force disable: `--disable-wayland-drm-syncobj`
 
+### Wayland overlay delegation & WebGPU
+
+- `--enable-features=WaylandOverlayDelegation` can be added to test Wayland subsurface / direct scanout delegation.
+- `--enable-unsafe-webgpu` is not needed because Linux WebGPU is enabled by default (`vulkan/0008`). If present in an existing config, its startup warning banner is hidden automatically.
+
+## Diagnostic logging
+
+To inspect `VulkanVideoDevice`, `VulkanVideoDecoder`, and `VulkanVideoEncodeAccelerator` logs from the terminal:
+
+```bash
+vulcanium --enable-logging=stderr --vmodule='vulkan_video*=1' chrome://gpu
+```
+
 ## Environment variables
 
 | Variable | Default | Purpose |

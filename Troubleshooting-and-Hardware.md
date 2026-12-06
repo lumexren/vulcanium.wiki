@@ -5,6 +5,13 @@
 3. Check **`kVideoDecoderName`**:
    - `VulkanVideoDecoder` means hardware Vulkan Video decoding is active.
    - `FFmpegVideoDecoder`, `Dav1dVideoDecoder`, or `VpxVideoDecoder` means software decoding was used.
+4. For 10-bit HDR (`P010`) playback, test a 10-bit HDR video on a Wayland compositor supporting `wp-color-management-v1` (such as KDE Plasma 6 / KWin or Hyprland) and confirm `VulkanVideoDecoder` in `chrome://media-internals`.
+
+From a terminal, you can also run `./scripts/smoke-test.sh` (verifies `patches/series`, the installed binary, and required Vulkan Video / DMA-BUF extensions via `vulkaninfo`) or launch with verbose decoder/encoder logging:
+
+```bash
+vulcanium --enable-logging=stderr --vmodule='vulkan_video*=1' chrome://gpu
+```
 
 ## Driver notes
 

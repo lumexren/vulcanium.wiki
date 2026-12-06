@@ -4,10 +4,10 @@ Vulcanium replaces Chromium's single-column **Graphics Feature Status** section 
 
 In a standard Wayland + Vulkan session, expect:
 
-- **Vulkan** (`1.x.y`): `Enabled` — GaneshVulkan is active; the muted label shows the Vulkan API version reported by the driver.
+- **Vulkan** (`1.x.y`): `Enabled` — GaneshVulkan is active (or Dawn Vulkan when `Skia Graphite` is enabled); the muted label shows the Vulkan API version reported by the driver.
 - **Video Decode** / **Video Encode**: `Hardware accelerated` — `VulkanVideoDecoder` and `VulkanVideoEncodeAccelerator` are enabled.
-- **WebGPU**: `Hardware accelerated` — Native Linux WebGPU over Dawn Vulkan is enabled.
-- **Skia Graphite**: `Disabled` by default (GaneshVulkan is used). Shows `Enabled` if you opt into `SkiaGraphite`.
+- **WebGPU**: `Hardware accelerated` — Native Linux WebGPU over Dawn Vulkan is enabled by default (no `--enable-unsafe-webgpu` flag required).
+- **Skia Graphite**: `Disabled` by default (GaneshVulkan is used). Shows `Enabled` if you opt into `SkiaGraphite`; `chrome://gpu` still reports `Vulkan: Enabled` and populates **Vulkan Information** from Dawn's `VkInstance`.
 - **Canvas**, **Compositing**, **Rasterization**: `Hardware accelerated`.
 
 ## Vulkan Video Codecs

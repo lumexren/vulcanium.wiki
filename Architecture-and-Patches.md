@@ -12,11 +12,18 @@ Output slots and `VkDeviceMemory` allocations are recycled strictly on GPU fence
 
 `VulkanVideoEncodeAccelerator` exposes FFmpeg's `h264_vulkan`, `hevc_vulkan`, and `av1_vulkan` encoders gated by `VulkanVideoDevice` probing. Input `MappableSharedImage` / `STORAGE_DMABUFS` handles are imported into `AVVkFrame` through a 4-slot pipelined command/fence ring with low-latency tuning (`tune=ll`, `usage=stream`), dynamic CBR/VBR bitrate updates, and dynamic resolution reconfiguration. When RGB-to-NV12 conversion is needed, a Vulkan compute shader handles it on GPU, with CPU mapping (`ConvertToMemoryMappedFrame`) as fallback.
 
+## Rendering, WebGL, and Graphite
+
+- **Wayland Vulkan & DMA-BUF pixmaps:** Tiled-first GBM and Vulkan DMA-BUF allocation (`InitializeVulkanBuffer`) supports 8-bit (`RGBA/BGRA/RGBX/BGRX_8888`), 10-bit (`BGRA/RGBA_1010102`), and `RGBA_F16` formats with preserved CSD window alpha.
+- **WebGL multi-planar DMA-BUF uploads:** Linux multi-planar video-to-WebGL uploads route through `CopyVideoFrameTexturesToGLTextureViaIntermediateSI`, avoiding `PrefersExternalSampler()` rejections under GaneshVulkan and NVIDIA Xid 13 MMU faults under Skia Graphite.
+- **Experimental Skia Graphite + Dawn Vulkan:** Opting into `SkiaGraphite` uses `SkiaOutputDeviceBufferQueue` with `SharedTextureMemoryDmaBuf`, `kSkiaGraphiteUsePersistentCache`, per-plane multi-planar sampling, and `DRM_FORMAT_P010` / `MultiPlanarFormatP010` support for 10-bit hardware playback.
+- **Linux WebGPU by default:** `vulkan/0008` enables WebGPU on Linux out of the box without requiring `--enable-unsafe-webgpu`.
+
 ## Patch directories
 
-- **`branding/`**: Vulcanium and Helcanium product names, `.desktop` / AppStream metadata, and hiding the `--enable-unsafe-webgpu` startup banner.
+- **`branding/`**: Vulcanium product strings (`0001`), hiding the `--enable-unsafe-webgpu` startup banner (`0002`), and Helcanium branding (`0003`, applied in place of `0001` for `helcanium` builds).
 - **`vulkan/`**: ANGLE DMA-BUF modifier fallback, narrowed `VK_IMAGE_LAYOUT_GENERAL` transitions, dropping `VkExportMemoryAllocateInfo` on DMA-BUF import, multi-planar YCbCr DMA-BUF import, NVIDIA `disable_rgb_to_yuv_conversion` PCI ID match, experimental Linux Wayland Skia Graphite + Dawn Vulkan (`P010` included), WebGL multi-planar DMA-BUF fix, default Linux WebGPU enablement, and the `chrome://gpu` Vulkan Video status panel.
-- **`wayland/`**: Enabling Vulkan on Wayland, tiled-first GBM and Vulkan DMA-BUF pixmap allocation, CSD window alpha preservation, conditional `wp_linux_drm_syncobj_manager_v1` handling, and Wayland PWA `StartupWMClass` grouping.
+- **`wayland/`**: Enabling Vulkan on Wayland, tiled-first GBM and Vulkan DMA-BUF pixmap allocation, CSD window alpha preservation, and conditional `wp_linux_drm_syncobj_manager_v1` handling.
 - **`video-decode/`**: `VulkanVideoDevice`, FFmpeg Vulkan decoder enablement, and `VulkanVideoDecoder`.
 - **`video-encode/`**: FFmpeg Vulkan encoder enablement and `VulkanVideoEncodeAccelerator`.
 

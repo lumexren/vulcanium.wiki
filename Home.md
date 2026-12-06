@@ -1,4 +1,4 @@
-Vulcanium is a Linux Chromium build with native Wayland Vulkan rendering, native WebGPU, and hardware-accelerated Vulkan Video decoding and encoding over DMA-BUF.
+Vulcanium is a Linux Chromium build with native Wayland Vulkan rendering, native Linux WebGPU (enabled by default), and hardware-accelerated Vulkan Video decoding and encoding (including 10-bit `P010` HDR) over DMA-BUF. Builds ship with proprietary codecs, Widevine DRM, and PipeWire screen-sharing support enabled.
 
 ## Pages
 
