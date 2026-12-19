@@ -7,6 +7,7 @@ Vulcanium is a Linux Chromium build with native Wayland Vulkan rendering, native
 - **[Architecture & Patches](Architecture-and-Patches)** — How the decode, encode, and Wayland DMA-BUF pipelines work and how the patch series is organized.
 - **[Troubleshooting & Hardware](Troubleshooting-and-Hardware)** — Verifying `VulkanVideoDecoder` in `chrome://media-internals`, driver notes (NVIDIA, RADV, ANV), and common issues.
 - **[Building from Source](Building-from-Source)** — Building with Arch `makepkg` or standalone `gn` + `ninja`.
+- **[Hardware Compatibility](https://vulcanium.lumexren.workers.dev)** — Live anonymous GPU, driver, Wayland, and Vulkan Video compatibility dashboard.
 
 ## Variants (Arch Linux / AUR)
 

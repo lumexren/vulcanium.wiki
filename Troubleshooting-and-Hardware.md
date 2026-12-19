@@ -36,4 +36,4 @@ vulcanium --enable-logging=stderr --vmodule='vulkan_video*=1' chrome://gpu
 
 ## Hardware reports
 
-If you test Vulcanium on AMD (`RADV`), Intel (`ANV`), or another NVIDIA setup, you can share your `chrome://gpu` output using the [Hardware Report](https://github.com/lumexren/vulcanium/issues/new?template=hardware_report.yml) form.
+Check aggregated results from other Linux setups on the [Hardware Compatibility](https://vulcanium.lumexren.workers.dev) dashboard. If you test Vulcanium on AMD (`RADV`), Intel (`ANV`), or another NVIDIA setup, you can share your `chrome://gpu` output using the [Hardware Report](https://github.com/lumexren/vulcanium/issues/new?template=hardware_report.yml) form.
